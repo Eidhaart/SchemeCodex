@@ -1,95 +1,120 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 import styles from "./page.module.css";
 
+const MARINE_BASE = "/Marine.png";
+const MARINE_ACCENT = "/Pauldrons.png";
+const MARINE_LENS = "/Lenses.png";
+
 export default function Home() {
+  const [baseColor, setBaseColor] = useState("#3498db");
+  const [accentColor, setAccentColor] = useState("#ffd24a");
+  const [lensColor, setLensColor] = useState("#ff3b3b");
+
+  const width = 800,
+    height = 1120;
+
+  const vars = {
+    "--base": baseColor,
+    "--accent": accentColor,
+    "--lens": lensColor,
+  };
+
   return (
     <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>src/app/page.js</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+      <h1>Scheme Codex</h1>
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
+      <div className={styles.frame} style={{ width, height, ...vars }}>
+        {/* GROUP 1: Base */}
+        <div className={styles.group} style={{ zIndex: 1 }}>
+          <Image
+            src={MARINE_BASE}
+            alt="Marine base"
+            width={width}
+            height={height}
+            priority
+            draggable={false}
+            className={styles.img}
+          />
+          <div
+            className={`${styles.tint} ${styles.multiply}`}
+            style={{
+              backgroundColor: "var(--base)",
+              WebkitMaskImage: `url(${MARINE_BASE})`,
+              maskImage: `url(${MARINE_BASE})`,
+            }}
+          />
         </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+
+        {/* GROUP 2: Pauldrons */}
+        <div className={styles.group} style={{ zIndex: 2 }}>
           <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+            src={MARINE_ACCENT}
+            alt="Pauldrons"
+            width={width}
+            height={height}
+            draggable={false}
+            className={styles.img}
           />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+          <div
+            className={`${styles.tint} ${styles.multiply}`}
+            style={{
+              backgroundColor: "var(--accent)",
+              WebkitMaskImage: `url(${MARINE_ACCENT})`,
+              maskImage: `url(${MARINE_ACCENT})`,
+            }}
+          />
+        </div>
+
+        {/* GROUP 3: Lenses */}
+        <div className={styles.group} style={{ zIndex: 3 }}>
           <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
+            src={MARINE_LENS}
+            alt="Lenses"
+            width={width}
+            height={height}
+            draggable={false}
+            className={styles.img}
           />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
+          <div
+            className={`${styles.tint} ${styles.screen}`} /* screen looks good for glow; swap to multiply if you prefer */
+            style={{
+              backgroundColor: "var(--lens)",
+              WebkitMaskImage: `url(${MARINE_LENS})`,
+              maskImage: `url(${MARINE_LENS})`,
+            }}
           />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        </div>
+      </div>
+
+      <div className={styles.controls}>
+        <label>
+          Base:&nbsp;
+          <input
+            type="color"
+            value={baseColor}
+            onChange={(e) => setBaseColor(e.target.value)}
+          />
+        </label>
+        <label>
+          Pauldrons:&nbsp;
+          <input
+            type="color"
+            value={accentColor}
+            onChange={(e) => setAccentColor(e.target.value)}
+          />
+        </label>
+        <label>
+          Lenses:&nbsp;
+          <input
+            type="color"
+            value={lensColor}
+            onChange={(e) => setLensColor(e.target.value)}
+          />
+        </label>
+      </div>
     </div>
   );
 }
