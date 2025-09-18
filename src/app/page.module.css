@@ -3,6 +3,8 @@
 }
 
 .frame {
+  width: 30vw;
+  aspect-ratio: 800 / 1120;
   position: relative;
   display: inline-block;
   /* cool dark grey → cold blue-grey */
@@ -14,9 +16,20 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
+.baseArmor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.baseArmor label {
+  background-color: indianred;
+  flex-direction: space-between;
+}
+
 /* Each part has its own stacking/blend isolation */
 .group {
-  position: absolute;
+  position: absiolute;
   inset: 0;
   isolation: isolate; /* 🔑 prevents blend leaking into other groups */
 }

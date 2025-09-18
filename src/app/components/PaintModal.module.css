@@ -1,0 +1,130 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 6, 12, 0.6);
+  backdrop-filter: blur(2px);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+}
+
+.modal {
+  position: relative;
+  width: min(900px, 92vw);
+  max-height: min(82vh, 1000px);
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: radial-gradient(
+      120% 80% at 15% 0%,
+      rgba(255, 255, 255, 0.06),
+      transparent 60%
+    ),
+    linear-gradient(160deg, #0e1116 0%, #171e28 45%, #223146 100%);
+  box-shadow: 0 20px 40px rgba(2, 6, 23, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  padding: 18px 18px 8px;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  height: 36px;
+  width: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e5e7eb;
+  cursor: pointer;
+}
+
+.header {
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+}
+
+.select {
+  appearance: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.959);
+  color: #e5e7eb;
+  font-weight: 600;
+  min-width: 220px;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 14px;
+  overflow: auto;
+  max-height: calc(82vh - 90px);
+  padding-bottom: 10px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: center;
+  align-items: center;
+  color: #e5e7eb;
+}
+
+/* PaintModal.module.css */
+.swatch {
+  --size: 64px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 999px;
+  background: var(--color); /* ✅ uses inline style '--color': p.hex */
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.25);
+}
+
+/* Inner shadow with multiply */
+.swatch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+      120% 100% at 50% 10%,
+      rgba(0, 0, 0, 0.35),
+      transparent 55%
+    ),
+    radial-gradient(
+      120% 100% at 50% 120%,
+      rgba(255, 255, 255, 0.15),
+      transparent 55%
+    );
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.label {
+  line-height: 1.15;
+}
+.name {
+  font-weight: 700;
+}
+.meta {
+  opacity: 0.7;
+  font-size: 12px;
+}
+.hex {
+  opacity: 0.7;
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
